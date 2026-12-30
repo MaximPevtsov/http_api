@@ -1,0 +1,46 @@
+Сначала получаем токен свежий по логину и паролю, все через курл вытаскиваем. Вводим в терминал:
+
+curl -sS -X POST "https://dummyjson.com/auth/login" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"emilys","password":"emilyspass"}'
+
+Затем даем команду на ожидание ввода токена:
+
+read -rsp "Test access token: " ACCESS_TOKEN; echo
+
+Теперь токен в переменой ACCESS_TOKEN, хорошо.
+На всякий случай убеждаемся, что там оно:
+
+echo "${ACCESS_TOKEN}"
+
+Теперь сохраняем адрес в переменную URL:
+
+URL="https://dummyjson.com/auth/products?limit=5"
+
+Пробуем постучать в публичную часть сайта - где не нужна аутентификация. Должно вернуться 200 и тип контента JSON:
+
+curl -sS -i --max-time 15 "https://dummyjson.com/products?limit=5"
+
+Теперь пытаемся с токеном зайти в часть каталога с авторизацией - у нас вписан токен свежий, должно впустить, но не впустит. Вводим команду:
+
+curl -sS -i --max-time 15 \
+  -H "Accept: application/json" \
+  -H "X-API-Key: ${ACCESS_TOKEN}" "$URL"
+
+ПОлучаем 401 и {"message":"Access Token is required"}
+
+Сайт даммижсон не понимает параметра x-api-key. Он может работать со стандартным authorization типа Beaver: <токен>
+
+Меняем в запросе тип токена:
+
+curl -sS -i --max-time 15 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" "$URL"
+
+Делаем запрос иполучаем 200 и список товаров из закрытого каталога.
+
+Потом надо удалить все сохраненные переменные:
+
+unset ACCESS_TOKEN URL
+
+Что произошло - после обновления изменилась схема передачи данных для аутентификации. Сайт ожидает получить заголовок ключа в СТАНДАРТНОМ формате (Authorization, Contetn-type и тд), а ему шлют нестандартный заголовок x-api-key. Его используют конечно, но в частном порядке и он не стоковый. Как только нормально задаем загаловок - все тут же заводится.

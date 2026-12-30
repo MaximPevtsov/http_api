@@ -1,0 +1,83 @@
+Делаем curl запрос на badssl.com и получаем ответ, что сертификат истек (1) либо имя его не корректно (2). HTTP запроса никогда не будет, пока не пройден этап TLS!!!
+
+SAN это я server alternative name - там прописаны другие включенные в сертификат DNS, которые тоже равны основному.
+КУРЛ не отображает SAN - для этого нужна утилита openssl, надо разбираться как она работает.
+
+(1) Нужно обновить сертификат на сервере - это делает владелец сервака - он обращается к компании с сертификатами.
+(2) Требуется внести в SAN имя, которое запрашивается при TLS. Тоже владелец сервака делает и это перевыпуск сертификата к сожалению.
+
+Самоподписанный сертификат не доверенный потомк что его нет вшитого изначально в браузер - его можно только добавить в доверенные руками в список сертификатов. Если его добавить он все равно не будет подписан доверенным сервисом, но локально обеспечивать хосту TLS соединение сможет.
+
+
+Запрос (1):
+
+[root@node-api1 ~]# curl -Iv https://expired.badssl.com
+*   Trying 104.154.89.105:443...
+* Connected to expired.badssl.com (104.154.89.105) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+*  CAfile: /etc/pki/tls/certs/ca-bundle.crt
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (OUT), TLS header, Unknown (21):
+* TLSv1.2 (OUT), TLS alert, certificate expired (557):
+* SSL certificate problem: certificate has expired
+* Closing connection 0
+curl: (60) SSL certificate problem: certificate has expired
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+
+
+
+
+Запрос (2):
+
+[root@node-api1 ~]# curl -Iv https://wrong.host.badssl.com
+*   Trying 104.154.89.105:443...
+* Connected to wrong.host.badssl.com (104.154.89.105) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+*  CAfile: /etc/pki/tls/certs/ca-bundle.crt
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+* TLSv1.2 (OUT), TLS header, Certificate Status (22):
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+* TLSv1.2 (OUT), TLS header, Finished (20):
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.2 (OUT), TLS header, Certificate Status (22):
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+* TLSv1.2 (IN), TLS header, Finished (20):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES128-GCM-SHA256
+* ALPN, server accepted to use http/1.1
+* Server certificate:
+*  subject: CN=*.badssl.com
+*  start date: Dec  1 20:02:53 2026 GMT
+*  expire date: Mar  1 20:02:52 2027 GMT
+*  subjectAltName does not match wrong.host.badssl.com
+* SSL: no alternative certificate subject name matches target host name 'wrong.host.badssl.com'
+* Closing connection 0
+* TLSv1.2 (OUT), TLS header, Unknown (21):
+* TLSv1.2 (OUT), TLS alert, close notify (256):
+curl: (60) SSL: no alternative certificate subject name matches target host name 'wrong.host.badssl.com'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.

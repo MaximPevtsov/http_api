@@ -1,0 +1,109 @@
+curl -iv --max-time 15 -X POST "https://dummyjson.com/products/add" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"LADA Pencil","price":10}'
+[root@node-api1 ~]# curl -iv --max-time 15 -X POST "https://dummyjson.com/products/add" \
+>   -H "Content-Type: application/json" \
+>   -d '{"title":"LADA Pencil","price":10}'
+Note: Unnecessary use of -X or --request, POST is already inferred.
+*   Trying 172.67.205.42:443...
+* Connected to dummyjson.com (172.67.205.42) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+*  CAfile: /etc/pki/tls/certs/ca-bundle.crt
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS header, Finished (20):
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.2 (OUT), TLS header, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+* ALPN, server accepted to use h2
+* Server certificate:
+*  subject: CN=dummyjson.com
+*  start date: Dec  5 03:00:36 2026 GMT
+*  expire date: Mar  5 04:00:18 2027 GMT
+*  subjectAltName: host "dummyjson.com" matched cert's "dummyjson.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+* Using HTTP2, server supports multi-use
+* Connection state changed (HTTP/2 confirmed)
+* Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* Using Stream ID: 1 (easy handle 0x560142f42090)
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+> POST /products/add HTTP/2
+> Host: dummyjson.com
+> user-agent: curl/7.76.1
+> accept: */*
+> content-type: application/json
+> content-length: 34
+>
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* We are completely uploaded and fine
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* old SSL session ID is stale, removing
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* Connection state changed (MAX_CONCURRENT_STREAMS == 256)!
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+< HTTP/2 201
+HTTP/2 201
+< date: Wed, 30 Dec 2026 15:20:32 GMT
+date: Wed, 30 Dec 2026 15:20:32 GMT
+< content-type: application/json; charset=utf-8
+content-type: application/json; charset=utf-8
+< content-length: 43
+content-length: 43
+< access-control-allow-credentials: true
+access-control-allow-credentials: true
+< etag: W/"2b-4M3XcBbpyhPmwQfoNWUfuR36XZ4"
+etag: W/"2b-4M3XcBbpyhPmwQfoNWUfuR36XZ4"
+< strict-transport-security: max-age=15552000; includeSubDomains
+strict-transport-security: max-age=15552000; includeSubDomains
+< vary: Origin, Accept-Encoding
+vary: Origin, Accept-Encoding
+< x-content-type-options: nosniff
+x-content-type-options: nosniff
+< x-dns-prefetch-control: off
+x-dns-prefetch-control: off
+< x-download-options: noopen
+x-download-options: noopen
+< x-frame-options: SAMEORIGIN
+x-frame-options: SAMEORIGIN
+< x-ratelimit-limit: 100
+x-ratelimit-limit: 100
+< x-ratelimit-remaining: 99
+x-ratelimit-remaining: 99
+< x-ratelimit-reset: 1798644036
+x-ratelimit-reset: 1798644036
+< x-xss-protection: 1; mode=block
+x-xss-protection: 1; mode=block
+< cf-cache-status: DYNAMIC
+cf-cache-status: DYNAMIC
+< nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+< report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=56e8LfI3GLiZkcsQQN9owO6iH2dxA8GoU9J%2FEd3P9AuNUX6KLDFusN%2FWoPbTNkTCMNEykGnAJTycG5PBLWlVlTXhQHxZUPQdwR2FXaDdBpvxD5KmXh98mSsL37jSienC"}]}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=56e8LfI3GLiZkcsQQN9owO6iH2dxA8GoU9J%2FEd3P9AuNUX6KLDFusN%2FWoPbTNkTCMNEykGnAJTycG5PBLWlVlTXhQHxZUPQdwR2FXaDdBpvxD5KmXh98mSsL37jSienC"}]}
+< server: cloudflare
+server: cloudflare
+< cf-ray: a72207733e486712-AMS
+cf-ray: a72207733e486712-AMS
+
+<
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* Connection #0 to host dummyjson.com left intact
+{"id":195,"title":"LADA Pencil","price":10}

@@ -1,0 +1,97 @@
+[root@node-api1 ~]# curl -Iv "https://dummyjson.com/products?limit=5"
+*   Trying 104.21.61.23:443...
+* Connected to dummyjson.com (104.21.61.23) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+*  CAfile: /etc/pki/tls/certs/ca-bundle.crt
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS header, Finished (20):
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.2 (OUT), TLS header, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+* ALPN, server accepted to use h2
+* Server certificate:
+*  subject: CN=dummyjson.com
+*  start date: Dec  5 03:00:36 2026 GMT
+*  expire date: Mar  5 04:00:18 2027 GMT
+*  subjectAltName: host "dummyjson.com" matched cert's "dummyjson.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+* Using HTTP2, server supports multi-use
+* Connection state changed (HTTP/2 confirmed)
+* Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* Using Stream ID: 1 (easy handle 0x55d828c45090)
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+> HEAD /products?limit=5 HTTP/2
+> Host: dummyjson.com
+> user-agent: curl/7.76.1
+> accept: */*
+>
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* old SSL session ID is stale, removing
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* Connection state changed (MAX_CONCURRENT_STREAMS == 256)!
+* TLSv1.2 (OUT), TLS header, Unknown (23):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+* TLSv1.2 (IN), TLS header, Unknown (23):
+< HTTP/2 200
+HTTP/2 200
+< date: Wed, 30 Dec 2026 15:16:47 GMT
+date: Wed, 30 Dec 2026 15:16:47 GMT
+< content-type: application/json; charset=utf-8
+content-type: application/json; charset=utf-8
+< content-length: 7414
+content-length: 7414
+< access-control-allow-credentials: true
+access-control-allow-credentials: true
+< etag: W/"1cf6-agDAibd7HrmB27QuB7R1PM4ue8A"
+etag: W/"1cf6-agDAibd7HrmB27QuB7R1PM4ue8A"
+< strict-transport-security: max-age=15552000; includeSubDomains
+strict-transport-security: max-age=15552000; includeSubDomains
+< vary: Origin, Accept-Encoding
+vary: Origin, Accept-Encoding
+< x-content-type-options: nosniff
+x-content-type-options: nosniff
+< x-dns-prefetch-control: off
+x-dns-prefetch-control: off
+< x-download-options: noopen
+x-download-options: noopen
+< x-frame-options: SAMEORIGIN
+x-frame-options: SAMEORIGIN
+< x-ratelimit-limit: 100
+x-ratelimit-limit: 100
+< x-ratelimit-remaining: 99
+x-ratelimit-remaining: 99
+< x-ratelimit-reset: 1798643816
+x-ratelimit-reset: 1798643816
+< x-xss-protection: 1; mode=block
+x-xss-protection: 1; mode=block
+< cf-cache-status: DYNAMIC
+cf-cache-status: DYNAMIC
+< report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=255IyBRr6XCjOSUStS6f%2FST%2FbIDym%2Fai33aYE7gjmxuidIsjZ4YXnNITSpwgHMt%2FxuHCcpWPxj8PsVKiiNWXitfvwxycm%2F5EqsNhebK4fiZZN4MVZ5%2BZcZxDyyz%2BxlGG"}]}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=255IyBRr6XCjOSUStS6f%2FST%2FbIDym%2Fai33aYE7gjmxuidIsjZ4YXnNITSpwgHMt%2FxuHCcpWPxj8PsVKiiNWXitfvwxycm%2F5EqsNhebK4fiZZN4MVZ5%2BZcZxDyyz%2BxlGG"}]}
+< nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+< server: cloudflare
+server: cloudflare
+< cf-ray: a72201edabe0f318-NQZ
+cf-ray: a72201edabe0f318-NQZ
+
+<
+* Connection #0 to host dummyjson.com left intact
